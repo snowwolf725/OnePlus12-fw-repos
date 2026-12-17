@@ -52,6 +52,7 @@ jobs:
                 unzip vbmeta_vendor.zip
                 unzip vendor_boot.zip
                 unzip vendor_dlkm.zip
+                unzip engineering_cdt.zip
                 mkdir base
                 mkdir new
                 mv *.img base
@@ -68,7 +69,7 @@ jobs:
               run: |
                  ls
                  unzip ota.zip
-                 android_prebuilts_extract-tools/linux-x86/bin/ota_extractor -input_dir base -output_dir new -partitions boot,init_boot,recovery,dtbo,system_dlkm,vbmeta,vbmeta_system,vbmeta_vendor,vendor_boot,vendor_dlkm -payload payload.bin
+                 android_prebuilts_extract-tools/linux-x86/bin/ota_extractor -input_dir base -output_dir new -partitions boot,init_boot,recovery,dtbo,system_dlkm,vbmeta,vbmeta_system,vbmeta_vendor,vendor_boot,vendor_dlkm,engineering_cdt -payload payload.bin
                  mv new/*.img .
                  zip boot.zip boot.img
                  zip init_boot.zip init_boot.img
@@ -80,6 +81,7 @@ jobs:
                  zip vbmeta_vendor.zip vbmeta_vendor.img
                  zip vendor_boot.zip vendor_boot.img
                  zip vendor_dlkm.zip vendor_dlkm.img
+                 zip engineering_cdt.zip engineering_cdt.img
                                                              
             - name: Creating release
               run: |

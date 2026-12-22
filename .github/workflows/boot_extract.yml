@@ -64,4 +64,22 @@ jobs:
                 TAG_NAME=$(grep "product_name=" metadata | cut -d = -f 2)
                 REL_NAME=$(grep "version_name=" metadata | sed 's/^[^=]*=//')
                 if [ $TAG_NAME == 'CPH2581' ]; then REL_NAME="$REL_NAME$GLO";elif [ $TAG_NAME == "CPH2581EEA" ]; then REL_NAME="$REL_NAME$EU";fi
-                gh release create $REL_NAME --title $(echo $REL_NAME) --notes "" boot.zip init_boot.zip recovery.zip dtbo.zip system_dlkm.zip vbmeta.zip vbmeta_system.zip vbmeta_vendor.zip vendor_boot.zip vendor_dlkm.zip
+                files=(
+                  abl.zip
+                  boot.zip
+                  engineering_cdt.zip
+                  init_boot.zip
+                  recovery.zip
+                  dtbo.zip
+                  modem.zip
+                  system_dlkm.zip
+                  vbmeta.zip
+                  vbmeta_system.zip
+                  vbmeta_vendor.zip
+                  vendor_boot.zip
+                  vendor_dlkm.zip
+                )
+                for f in "${files[@]}"; do
+                  test -f "$f" || { echo "Missing $f"; exit 1; }
+                done
+                gh release create "$REL_NAME" --title "$REL_NAME" --notes "" "${files[@]}"

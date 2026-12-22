@@ -38,7 +38,7 @@ jobs:
 
             - name: Setup environment
               run: |
-                sudo apt-get install zip unzip git
+                sudo apt-get install zip unzip git wget openssl
                 
             - name: Setup Base version rom
               run: |
